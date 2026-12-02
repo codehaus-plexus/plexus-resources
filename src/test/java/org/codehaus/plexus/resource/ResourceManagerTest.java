@@ -31,7 +31,6 @@ import java.io.InputStream;
 import java.nio.file.Files;
 
 import org.codehaus.plexus.testing.PlexusTest;
-import org.codehaus.plexus.util.IOUtil;
 import org.junit.jupiter.api.Test;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -57,19 +56,19 @@ class ResourceManagerTest {
         assertTrue(absoluteFile.isFile());
         assertTrue(absoluteFile.isAbsolute());
         in = resourceManager.getResourceAsInputStream(absoluteFile.getAbsolutePath());
-        assertEquals("file.txt", IOUtil.toString(in, "UTF-8"));
+        assertEquals("file.txt", TestStreams.toString(in));
 
         in = resourceManager.getResourceAsInputStream("/dir/file.txt");
-        assertEquals("file.txt", IOUtil.toString(in, "UTF-8"));
+        assertEquals("file.txt", TestStreams.toString(in));
 
         in = resourceManager.getResourceAsInputStream("dir/file.txt");
-        assertEquals("file.txt", IOUtil.toString(in, "UTF-8"));
+        assertEquals("file.txt", TestStreams.toString(in));
 
         in = resourceManager.getResourceAsInputStream("/dir/classpath.txt");
-        assertEquals("classpath.txt", IOUtil.toString(in, "UTF-8"));
+        assertEquals("classpath.txt", TestStreams.toString(in));
 
         in = resourceManager.getResourceAsInputStream("dir/classpath.txt");
-        assertEquals("classpath.txt", IOUtil.toString(in, "UTF-8"));
+        assertEquals("classpath.txt", TestStreams.toString(in));
     }
 
     @Test

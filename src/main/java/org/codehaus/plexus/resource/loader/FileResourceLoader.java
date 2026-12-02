@@ -28,9 +28,10 @@ import javax.inject.Named;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 import org.codehaus.plexus.resource.PlexusResource;
-import org.codehaus.plexus.util.FileUtils;
 
 /**
  * @author <a href="mailto:trygvis@inamo.no">Trygve Laugst&oslash;l</a>
@@ -87,7 +88,11 @@ public class FileResourceLoader extends AbstractResourceLoader {
                         outputFile.getParentFile().mkdirs();
                     }
 
-                    FileUtils.copyFile(f, outputFile);
+                    Files.copy(
+                            f.toPath(),
+                            outputFile.toPath(),
+                            StandardCopyOption.REPLACE_EXISTING,
+                            StandardCopyOption.COPY_ATTRIBUTES);
 
                     return outputFile;
                 } catch (IOException e) {

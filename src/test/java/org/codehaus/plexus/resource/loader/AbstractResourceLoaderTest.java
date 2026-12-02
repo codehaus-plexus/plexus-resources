@@ -28,7 +28,7 @@ import javax.inject.Inject;
 
 import java.io.InputStream;
 
-import org.codehaus.plexus.util.IOUtil;
+import org.codehaus.plexus.resource.TestStreams;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -48,7 +48,7 @@ public abstract class AbstractResourceLoaderTest {
 
         assertNotNull(is, "The returned input stream is null, name: '" + name + "'.");
 
-        String actualContent = IOUtil.toString(is, "UTF-8");
+        String actualContent = TestStreams.toString(is);
 
         assertEquals(expectedContent, actualContent);
     }
@@ -58,7 +58,7 @@ public abstract class AbstractResourceLoaderTest {
                 ResourceNotFoundException.class,
                 () -> {
                     InputStream is = resourceLoader.getResource(name).getInputStream();
-                    IOUtil.toString(is, "UTF-8");
+                    TestStreams.toString(is);
                 },
                 "Expected ResourceNotFoundException while looking for a resource named '" + name + "'.");
     }
