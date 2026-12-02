@@ -51,6 +51,8 @@
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-utils</artifactId>
     </dependency>
+    <!-- Not referenced by this module. Sisu Plexus reads XmlStreamReader at runtime,
+         and plexus-utils 4.x no longer contains it. -->
     <dependency>
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-xml</artifactId>
