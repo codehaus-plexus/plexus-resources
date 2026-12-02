@@ -32,14 +32,13 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.nio.file.Files;
 import java.util.Map;
 
 import org.codehaus.plexus.resource.loader.FileResourceCreationException;
 import org.codehaus.plexus.resource.loader.ResourceIOException;
 import org.codehaus.plexus.resource.loader.ResourceLoader;
 import org.codehaus.plexus.resource.loader.ResourceNotFoundException;
-import org.codehaus.plexus.util.FileUtils;
-import org.codehaus.plexus.util.IOUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -164,7 +163,18 @@ public class DefaultResourceManager implements ResourceManager {
             // Ignore this, try to make use of resource.getInputStream().
         }
 
-        final File outputFile = FileUtils.createTempFile("plexus-resources", "tmp", outputDirectory);
+        final File outputFile;
+        try {
+            if (outputDirectory != null) {
+                Files.createDirectories(outputDirectory.toPath());
+                outputFile = Files.createTempFile(outputDirectory.toPath(), "plexus-resources", "tmp")
+                        .toFile();
+            } else {
+                outputFile = Files.createTempFile("plexus-resources", "tmp").toFile();
+            }
+        } catch (IOException e) {
+            throw new FileResourceCreationException("Cannot create file-based resource:" + e.getMessage(), e);
+        }
         outputFile.deleteOnExit();
         createResourceAsFile(resource, outputFile);
         return outputFile;
@@ -178,7 +188,11 @@ public class DefaultResourceManager implements ResourceManager {
                 throw new FileResourceCreationException("Failed to create directory " + dir.getPath());
             }
             try (OutputStream os = new FileOutputStream(outputFile)) {
-                IOUtil.copy(is, os);
+                byte[] buffer = new byte[16 * 1024];
+                int n;
+                while ((n = is.read(buffer)) >= 0) {
+                    os.write(buffer, 0, n);
+                }
             }
         } catch (IOException e) {
             throw new FileResourceCreationException("Cannot create file-based resource:" + e.getMessage(), e);
