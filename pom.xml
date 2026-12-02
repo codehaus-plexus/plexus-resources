@@ -47,10 +47,6 @@
     </dependencies>
   </dependencyManagement>
   <dependencies>
-    <dependency>
-      <groupId>org.codehaus.plexus</groupId>
-      <artifactId>plexus-utils</artifactId>
-    </dependency>
     <!-- Not referenced by this module. Sisu Plexus reads XmlStreamReader at runtime,
          and plexus-utils 4.x no longer contains it. -->
     <dependency>
@@ -97,6 +93,13 @@
       <groupId>org.codehaus.plexus</groupId>
       <artifactId>plexus-testing</artifactId>
       <version>2.2.0</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Not referenced by this module. Pins plexus-utils 4.x for the tests, so that the 3.x
+         that Sisu Plexus declares, whose XML classes duplicate plexus-xml, stays off the classpath. -->
+    <dependency>
+      <groupId>org.codehaus.plexus</groupId>
+      <artifactId>plexus-utils</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
