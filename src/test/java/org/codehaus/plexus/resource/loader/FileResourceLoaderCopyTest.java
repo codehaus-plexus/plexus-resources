@@ -28,6 +28,7 @@ import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -111,7 +112,7 @@ class FileResourceLoaderCopyTest {
     void targetBelowRegularFileIsReportedAsFileResourceCreationException() throws Exception {
         Path source = source();
 
-        org.junit.jupiter.api.Assertions.assertThrows(
+        Assertions.assertThrows(
                 FileResourceCreationException.class,
                 () -> FileResourceLoader.getResourceAsFile(source.toString(), "source.txt/sub/copy.txt", tmp.toFile()));
         assertTrue(Files.isRegularFile(source));

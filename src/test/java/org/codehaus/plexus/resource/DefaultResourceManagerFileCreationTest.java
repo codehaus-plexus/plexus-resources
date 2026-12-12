@@ -32,6 +32,7 @@ import java.net.URI;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.Collections;
 
 import org.codehaus.plexus.resource.loader.FileResourceCreationException;
@@ -130,7 +131,7 @@ class DefaultResourceManagerFileCreationTest {
 
         manager.createResourceAsFile(new MemoryResource(big), out.toFile());
 
-        assertTrue(java.util.Arrays.equals(big, Files.readAllBytes(out)));
+        assertTrue(Arrays.equals(big, Files.readAllBytes(out)));
     }
 
     @Test
@@ -206,6 +207,6 @@ class DefaultResourceManagerFileCreationTest {
     }
 
     private static void assertArrayEqualsContent(Path path) throws IOException {
-        assertTrue(java.util.Arrays.equals(CONTENT, Files.readAllBytes(path)));
+        assertTrue(Arrays.equals(CONTENT, Files.readAllBytes(path)));
     }
 }
