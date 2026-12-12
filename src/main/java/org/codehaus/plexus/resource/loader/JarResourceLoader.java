@@ -73,7 +73,7 @@ public class JarResourceLoader extends AbstractResourceLoader {
         JarHolder temp = new JarHolder(path);
 
         // Add it's entries to the entryCollection
-        addEntries(temp.getEntries());
+        addEntries(temp.getEntryMap());
 
         // Add it to the Jar table
         jarFiles.put(temp.getUrlPath(), temp);

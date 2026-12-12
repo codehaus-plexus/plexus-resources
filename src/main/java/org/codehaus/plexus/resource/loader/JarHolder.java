@@ -34,7 +34,9 @@ import java.net.URLConnection;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.Hashtable;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
@@ -104,12 +106,26 @@ public class JarHolder {
         }
     }
 
-    public Hashtable<String, String> getEntries() {
-        Hashtable<String, String> allEntries = new Hashtable<>(559);
+    /**
+     * Returns the names of the file entries of the jar, each mapped to the URL path of this jar.
+     *
+     * @return a new map, in the order of the jar entries
+     */
+    public Map<String, String> getEntryMap() {
+        Map<String, String> allEntries = new LinkedHashMap<>();
         for (String name : entries) {
             allEntries.put(name, this.urlpath);
         }
         return allEntries;
+    }
+
+    /**
+     * @return a new {@link Hashtable} with the content of {@link #getEntryMap()}
+     * @deprecated use {@link #getEntryMap()}
+     */
+    @Deprecated
+    public Hashtable<String, String> getEntries() {
+        return new Hashtable<>(getEntryMap());
     }
 
     public String getUrlPath() {
