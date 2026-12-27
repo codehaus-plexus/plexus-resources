@@ -54,6 +54,8 @@ Java 8 or later.
 
 ## Contributing
 
+See [AGENTS.md](AGENTS.md) for resource loader IDs and why the build needs the Plexus XML dependency.
+
 See [CONTRIBUTING.md](https://github.com/codehaus-plexus/.github/blob/master/CONTRIBUTING.md). In short:
 `mvn verify` builds, and run `mvn spotless:apply` before pushing or CI will fail on formatting.
 
