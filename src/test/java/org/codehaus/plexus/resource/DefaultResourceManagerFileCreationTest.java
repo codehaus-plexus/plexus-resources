@@ -32,7 +32,6 @@ import java.net.URI;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.Collections;
 
 import org.codehaus.plexus.resource.loader.FileResourceCreationException;
@@ -40,6 +39,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -131,7 +131,7 @@ class DefaultResourceManagerFileCreationTest {
 
         manager.createResourceAsFile(new MemoryResource(big), out.toFile());
 
-        assertTrue(Arrays.equals(big, Files.readAllBytes(out)));
+        assertArrayEquals(big, Files.readAllBytes(out));
     }
 
     @Test
@@ -207,6 +207,6 @@ class DefaultResourceManagerFileCreationTest {
     }
 
     private static void assertArrayEqualsContent(Path path) throws IOException {
-        assertTrue(Arrays.equals(CONTENT, Files.readAllBytes(path)));
+        assertArrayEquals(CONTENT, Files.readAllBytes(path));
     }
 }
